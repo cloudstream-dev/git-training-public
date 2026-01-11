@@ -8,13 +8,13 @@ YELLOW='\033[1;33m'
 RED='\033[0;31m'
 NC='\033[0m'
 
-echo -e "${BLUE}========================================${NC}"
-echo -e "${BLUE}Exercise 13: Reflog Recovery${NC}"
-echo -e "${BLUE}========================================${NC}"
+printf "%b\n" "${BLUE}========================================${NC}"
+printf "%b\n" "${BLUE}Exercise 13: Reflog Recovery${NC}"
+printf "%b\n" "${BLUE}========================================${NC}"
 echo ""
 
 if [ -d "$EXERCISE_DIR" ]; then
-    echo -e "${YELLOW}Cleaning previous exercise attempt...${NC}"
+    printf "%b\n" "${YELLOW}Cleaning previous exercise attempt...${NC}"
     rm -rf "$EXERCISE_DIR"
     echo ""
 fi
@@ -101,16 +101,16 @@ git commit -q -m "feat(analytics): add user action tracking"
 COMPLETE_SHA=$(git rev-parse HEAD)
 
 echo ""
-echo -e "${YELLOW}Simulating accidental hard reset...${NC}"
+printf "%b\n" "${YELLOW}Simulating accidental hard reset...${NC}"
 echo "  (This is where you 'lose' your work)"
 echo ""
 
 # Simulate accidental reset to main
 git reset --hard main -q
 
-echo -e "${RED}========================================${NC}"
-echo -e "${RED}OH NO! Work appears lost!${NC}"
-echo -e "${RED}========================================${NC}"
+printf "%b\n" "${RED}========================================${NC}"
+printf "%b\n" "${RED}OH NO! Work appears lost!${NC}"
+printf "%b\n" "${RED}========================================${NC}"
 echo ""
 echo "Current state:"
 echo "  • Branch: feature/analytics"
@@ -127,7 +127,7 @@ echo "3. Recover using: git reset --hard <SHA>"
 echo "4. Or safer: git branch recovery <SHA>"
 echo "5. Verify all files are back"
 echo ""
-echo -e "${GREEN}Hint: The lost commit SHA is: ${COMPLETE_SHA:0:7}${NC}"
+printf "%b\n" "${GREEN}Hint: The lost commit SHA is: ${COMPLETE_SHA:0:7}${NC}"
 echo "  (But practice finding it in the reflog!)"
 echo ""
 echo "When complete, run: ./verify.sh"

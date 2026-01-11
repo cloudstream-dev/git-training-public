@@ -8,13 +8,13 @@ YELLOW='\033[1;33m'
 RED='\033[0;31m'
 NC='\033[0m'
 
-echo -e "${BLUE}========================================${NC}"
-echo -e "${BLUE}Exercise 15: Complex Conflict Resolution${NC}"
-echo -e "${BLUE}========================================${NC}"
+printf "%b\n" "${BLUE}========================================${NC}"
+printf "%b\n" "${BLUE}Exercise 15: Complex Conflict Resolution${NC}"
+printf "%b\n" "${BLUE}========================================${NC}"
 echo ""
 
 if [ -d "$EXERCISE_DIR" ]; then
-    echo -e "${YELLOW}Cleaning previous exercise attempt...${NC}"
+    printf "%b\n" "${YELLOW}Cleaning previous exercise attempt...${NC}"
     rm -rf "$EXERCISE_DIR"
     echo ""
 fi
@@ -299,15 +299,15 @@ git switch -q team-a/api-refactor
 
 cd ..
 
-echo -e "${RED}========================================${NC}"
-echo -e "${RED}Setup complete - Complex conflicts await!${NC}"
-echo -e "${RED}========================================${NC}"
+printf "%b\n" "${RED}========================================${NC}"
+printf "%b\n" "${RED}Setup complete - Complex conflicts await!${NC}"
+printf "%b\n" "${RED}========================================${NC}"
 echo ""
 echo "Repository state:"
 echo "  • team-a/api-refactor: Refactored to async/await"
 echo "  • team-b/new-features: Added caching and batch operations"
 echo ""
-echo -e "${YELLOW}Conflicts will occur in 4 files:${NC}"
+printf "%b\n" "${YELLOW}Conflicts will occur in 4 files:${NC}"
 echo "  1. api.js - Core API (refactored vs caching)"
 echo "  2. config.js - Config (async vs environment)"
 echo "  3. service.js - Service (async vs batch)"

@@ -2,7 +2,9 @@
   "permissions": {
     "allow": [
       "Bash(git add:*)",
-      "Bash(git commit:*)"
+      "Bash(git commit:*)",
+      "Bash(echo \"  1. Replaced all ''echo -e'' with ''printf \"\"%b\\\\n\"\"''\")",
+      "Bash(echo \"  2. Replaced all echo statements containing color variables with ''printf \"\"%b\\\\n\"\"''\")"
     ]
   }
 }

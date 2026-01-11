@@ -16,15 +16,15 @@ check() {
     CHECKS_TOTAL=$((CHECKS_TOTAL + 1))
 
     if [ "$result" = "0" ]; then
-        echo -e "${GREEN}✓${NC} $description"
+        printf "%b\n" "${GREEN}✓${NC} $description"
         CHECKS_PASSED=$((CHECKS_PASSED + 1))
     else
-        echo -e "${RED}✗${NC} $description"
+        printf "%b\n" "${RED}✗${NC} $description"
     fi
 }
 
 if [ ! -d "$EXERCISE_DIR" ]; then
-    echo -e "${RED}Error: Exercise directory not found.${NC}"
+    printf "%b\n" "${RED}Error: Exercise directory not found.${NC}"
     echo "Run './setup.sh' first."
     exit 1
 fi
@@ -48,7 +48,7 @@ if git show-ref --verify --quiet refs/heads/feature/user-login; then
     FEATURE_EXISTS=1
 else
     check "Branch 'feature/user-login' exists" "1"
-    echo "  ${YELLOW}Hint: Create with 'git branch feature/user-login' or 'git switch -c feature/user-login'${NC}"
+    printf "%b\n" "  ${YELLOW}Hint: Create with 'git branch feature/user-login' or 'git switch -c feature/user-login'${NC}"
     FEATURE_EXISTS=0
 fi
 
@@ -70,8 +70,8 @@ if [ "$FEATURE_EXISTS" -eq 1 ]; then
         check "Feature branch has 2 new commits (4 total)" "0"
     else
         check "Feature branch has 2 new commits" "1"
-        echo "  ${YELLOW}Found: $FEATURE_COMMITS commits${NC}"
-        echo "  ${YELLOW}Expected: 4 (2 from setup + 2 new)${NC}"
+        printf "%b\n" "  ${YELLOW}Found: $FEATURE_COMMITS commits${NC}"
+        printf "%b\n" "  ${YELLOW}Expected: 4 (2 from setup + 2 new)${NC}"
     fi
 else
     check "Feature branch has 2 new commits" "1"
@@ -84,7 +84,7 @@ if [ "$FEATURE_EXISTS" -eq 1 ]; then
         check "login.js exists on feature branch" "0"
     else
         check "login.js exists on feature branch" "1"
-        echo "  ${YELLOW}Create login.js on the feature/user-login branch${NC}"
+        printf "%b\n" "  ${YELLOW}Create login.js on the feature/user-login branch${NC}"
     fi
 else
     check "login.js exists on feature branch" "1"
@@ -96,7 +96,7 @@ if [ "$FEATURE_EXISTS" -eq 1 ]; then
         check "auth.js exists on feature branch" "0"
     else
         check "auth.js exists on feature branch" "1"
-        echo "  ${YELLOW}Create auth.js on the feature/user-login branch${NC}"
+        printf "%b\n" "  ${YELLOW}Create auth.js on the feature/user-login branch${NC}"
     fi
 else
     check "auth.js exists on feature branch" "1"
@@ -108,8 +108,8 @@ if [ "$MAIN_COMMITS" -eq 2 ]; then
     check "Main branch unchanged (2 commits)" "0"
 else
     check "Main branch unchanged (2 commits)" "1"
-    echo "  ${YELLOW}Main should still have exactly 2 commits${NC}"
-    echo "  ${YELLOW}Found: $MAIN_COMMITS commits${NC}"
+    printf "%b\n" "  ${YELLOW}Main should still have exactly 2 commits${NC}"
+    printf "%b\n" "  ${YELLOW}Found: $MAIN_COMMITS commits${NC}"
 fi
 
 # Check 8: Currently on feature branch
@@ -118,14 +118,14 @@ if [ "$CURRENT_BRANCH" = "feature/user-login" ]; then
     check "Currently on feature branch" "0"
 else
     check "Currently on feature branch" "1"
-    echo "  ${YELLOW}You should end on feature/user-login branch${NC}"
-    echo "  ${YELLOW}Current branch: $CURRENT_BRANCH${NC}"
+    printf "%b\n" "  ${YELLOW}You should end on feature/user-login branch${NC}"
+    printf "%b\n" "  ${YELLOW}Current branch: $CURRENT_BRANCH${NC}"
 fi
 
 echo ""
 echo "========================================="
 if [ "$CHECKS_PASSED" -eq "$CHECKS_TOTAL" ]; then
-    echo -e "${GREEN}All checks passed! ($CHECKS_PASSED/$CHECKS_TOTAL)${NC}"
+    printf "%b\n" "${GREEN}All checks passed! ($CHECKS_PASSED/$CHECKS_TOTAL)${NC}"
     echo "========================================="
     echo ""
     echo "Excellent! You've mastered:"
@@ -138,7 +138,7 @@ if [ "$CHECKS_PASSED" -eq "$CHECKS_TOTAL" ]; then
     echo ""
     exit 0
 else
-    echo -e "${RED}Some checks failed. ($CHECKS_PASSED/$CHECKS_TOTAL passed)${NC}"
+    printf "%b\n" "${RED}Some checks failed. ($CHECKS_PASSED/$CHECKS_TOTAL passed)${NC}"
     echo "========================================="
     echo ""
     exit 1

@@ -1,0 +1,21 @@
+# Git Attributes for CloudStream Git Training Repository
+# Ensures consistent line endings across all platforms
+
+# Enforce Unix (LF) line endings for shell scripts
+# This prevents Windows CRLF from breaking bash scripts
+*.sh text eol=lf
+
+# Enforce Unix (LF) line endings for markdown files
+# Ensures consistent documentation across platforms
+*.md text eol=lf
+
+# Auto-detect text files and normalize line endings
+* text=auto
+
+# Explicitly declare files that should not be normalized
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.pdf binary
+*.zip binary

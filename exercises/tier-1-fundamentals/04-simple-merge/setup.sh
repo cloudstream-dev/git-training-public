@@ -7,13 +7,13 @@ BLUE='\033[0;34m'
 YELLOW='\033[1;33m'
 NC='\033[0m'
 
-echo -e "${BLUE}========================================${NC}"
-echo -e "${BLUE}Exercise 04: Simple Merge${NC}"
-echo -e "${BLUE}========================================${NC}"
+printf "%b\n" "${BLUE}========================================${NC}"
+printf "%b\n" "${BLUE}Exercise 04: Simple Merge${NC}"
+printf "%b\n" "${BLUE}========================================${NC}"
 echo ""
 
 if [ -d "$EXERCISE_DIR" ]; then
-    echo -e "${YELLOW}Cleaning previous exercise attempt...${NC}"
+    printf "%b\n" "${YELLOW}Cleaning previous exercise attempt...${NC}"
     rm -rf "$EXERCISE_DIR"
     echo ""
 fi
@@ -50,9 +50,9 @@ git commit -q -m "feat(profile): add profile update function"
 git switch -q main
 cd ..
 
-echo -e "${GREEN}========================================${NC}"
-echo -e "${GREEN}Setup complete!${NC}"
-echo -e "${GREEN}========================================${NC}"
+printf "%b\n" "${GREEN}========================================${NC}"
+printf "%b\n" "${GREEN}Setup complete!${NC}"
+printf "%b\n" "${GREEN}========================================${NC}"
 echo ""
 echo "Repository state:"
 echo "  • main branch: 2 commits"

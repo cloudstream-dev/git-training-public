@@ -13,15 +13,15 @@ CHECKS_TOTAL=0
 check() {
     CHECKS_TOTAL=$((CHECKS_TOTAL + 1))
     if [ "$2" = "0" ]; then
-        echo -e "${GREEN}✓${NC} $1"
+        printf "%b\n" "${GREEN}✓${NC} $1"
         CHECKS_PASSED=$((CHECKS_PASSED + 1))
     else
-        echo -e "${RED}✗${NC} $1"
+        printf "%b\n" "${RED}✗${NC} $1"
     fi
 }
 
 if [ ! -d "$EXERCISE_DIR" ]; then
-    echo -e "${RED}Error: Exercise directory not found.${NC}"
+    printf "%b\n" "${RED}Error: Exercise directory not found.${NC}"
     exit 1
 fi
 
@@ -45,11 +45,11 @@ if git show-ref --verify --quiet refs/heads/bugfix/urgent-fix; then
         check "Bugfix branch exists with commit" "0"
     else
         check "Bugfix branch exists with commit" "1"
-        echo "  ${YELLOW}Make a commit on bugfix/urgent-fix branch${NC}"
+        printf "%b\n" "  ${YELLOW}Make a commit on bugfix/urgent-fix branch${NC}"
     fi
 else
     check "Bugfix branch exists with commit" "1"
-    echo "  ${YELLOW}Create bugfix/urgent-fix and make a commit${NC}"
+    printf "%b\n" "  ${YELLOW}Create bugfix/urgent-fix and make a commit${NC}"
 fi
 
 git checkout -q main 2>/dev/null
@@ -57,14 +57,14 @@ if [ -f "feature.js" ] && git log --all --oneline | grep -qi "feature"; then
     check "Feature work completed and committed" "0"
 else
     check "Feature work completed and committed" "1"
-    echo "  ${YELLOW}Apply stash and commit the feature work${NC}"
+    printf "%b\n" "  ${YELLOW}Apply stash and commit the feature work${NC}"
 fi
 
 if [ -z "$(git status --porcelain)" ]; then
     check "No uncommitted changes remain" "0"
 else
     check "No uncommitted changes remain" "1"
-    echo "  ${YELLOW}Commit or stash all remaining changes${NC}"
+    printf "%b\n" "  ${YELLOW}Commit or stash all remaining changes${NC}"
 fi
 
 STASH_COUNT=$(git stash list | wc -l)
@@ -72,13 +72,13 @@ if [ "$STASH_COUNT" -eq 0 ]; then
     check "No stashes in stash list" "0"
 else
     check "No stashes in stash list" "1"
-    echo "  ${YELLOW}Apply or drop all stashes (use 'git stash pop')${NC}"
+    printf "%b\n" "  ${YELLOW}Apply or drop all stashes (use 'git stash pop')${NC}"
 fi
 
 echo ""
 echo "========================================="
 if [ "$CHECKS_PASSED" -eq "$CHECKS_TOTAL" ]; then
-    echo -e "${GREEN}All checks passed! ($CHECKS_PASSED/$CHECKS_TOTAL)${NC}"
+    printf "%b\n" "${GREEN}All checks passed! ($CHECKS_PASSED/$CHECKS_TOTAL)${NC}"
     echo "========================================="
     echo ""
     echo "Excellent! You've mastered:"
@@ -90,7 +90,7 @@ if [ "$CHECKS_PASSED" -eq "$CHECKS_TOTAL" ]; then
     echo ""
     exit 0
 else
-    echo -e "${RED}Some checks failed. ($CHECKS_PASSED/$CHECKS_TOTAL passed)${NC}"
+    printf "%b\n" "${RED}Some checks failed. ($CHECKS_PASSED/$CHECKS_TOTAL passed)${NC}"
     echo "========================================="
     exit 1
 fi

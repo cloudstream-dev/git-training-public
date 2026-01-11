@@ -13,15 +13,15 @@ CHECKS_TOTAL=0
 check() {
     CHECKS_TOTAL=$((CHECKS_TOTAL + 1))
     if [ "$2" = "0" ]; then
-        echo -e "${GREEN}✓${NC} $1"
+        printf "%b\n" "${GREEN}✓${NC} $1"
         CHECKS_PASSED=$((CHECKS_PASSED + 1))
     else
-        echo -e "${RED}✗${NC} $1"
+        printf "%b\n" "${RED}✗${NC} $1"
     fi
 }
 
 if [ ! -d "$EXERCISE_DIR" ]; then
-    echo -e "${RED}Error: Exercise directory not found.${NC}"
+    printf "%b\n" "${RED}Error: Exercise directory not found.${NC}"
     exit 1
 fi
 
@@ -41,12 +41,12 @@ if [ "$MAIN_COMMITS" -eq 4 ]; then
     check "Main branch has 4 commits" "0"
 else
     check "Main branch has 4 commits" "1"
-    echo "  ${YELLOW}Found: $MAIN_COMMITS commits. Expected: 4${NC}"
+    printf "%b\n" "  ${YELLOW}Found: $MAIN_COMMITS commits. Expected: 4${NC}"
 fi
 
 if git log --oneline main | grep -q "Merge"; then
     check "No merge commit exists (fast-forward)" "1"
-    echo "  ${YELLOW}Found a merge commit - should be fast-forward${NC}"
+    printf "%b\n" "  ${YELLOW}Found a merge commit - should be fast-forward${NC}"
 else
     check "No merge commit exists (fast-forward)" "0"
 fi
@@ -55,12 +55,12 @@ if [ -f "profile.js" ] && [ -f "profile-update.js" ]; then
     check "Profile files exist on main" "0"
 else
     check "Profile files exist on main" "1"
-    echo "  ${YELLOW}Merge the feature branch to bring files to main${NC}"
+    printf "%b\n" "  ${YELLOW}Merge the feature branch to bring files to main${NC}"
 fi
 
 if git show-ref --verify --quiet refs/heads/feature/user-profile; then
     check "feature/user-profile branch deleted" "1"
-    echo "  ${YELLOW}Delete the branch with: git branch -d feature/user-profile${NC}"
+    printf "%b\n" "  ${YELLOW}Delete the branch with: git branch -d feature/user-profile${NC}"
 else
     check "feature/user-profile branch deleted" "0"
 fi
@@ -70,13 +70,13 @@ if [ "$BRANCH_COUNT" -eq 1 ]; then
     check "Only main branch remains" "0"
 else
     check "Only main branch remains" "1"
-    echo "  ${YELLOW}Found $BRANCH_COUNT branches${NC}"
+    printf "%b\n" "  ${YELLOW}Found $BRANCH_COUNT branches${NC}"
 fi
 
 echo ""
 echo "========================================="
 if [ "$CHECKS_PASSED" -eq "$CHECKS_TOTAL" ]; then
-    echo -e "${GREEN}All checks passed! ($CHECKS_PASSED/$CHECKS_TOTAL)${NC}"
+    printf "%b\n" "${GREEN}All checks passed! ($CHECKS_PASSED/$CHECKS_TOTAL)${NC}"
     echo "========================================="
     echo ""
     echo "Excellent! You've mastered:"
@@ -88,7 +88,7 @@ if [ "$CHECKS_PASSED" -eq "$CHECKS_TOTAL" ]; then
     echo ""
     exit 0
 else
-    echo -e "${RED}Some checks failed. ($CHECKS_PASSED/$CHECKS_TOTAL passed)${NC}"
+    printf "%b\n" "${RED}Some checks failed. ($CHECKS_PASSED/$CHECKS_TOTAL passed)${NC}"
     echo "========================================="
     exit 1
 fi

@@ -13,15 +13,15 @@ CHECKS_TOTAL=0
 check() {
     CHECKS_TOTAL=$((CHECKS_TOTAL + 1))
     if [ "$2" = "0" ]; then
-        echo -e "${GREEN}✓${NC} $1"
+        printf "%b\n" "${GREEN}✓${NC} $1"
         CHECKS_PASSED=$((CHECKS_PASSED + 1))
     else
-        echo -e "${RED}✗${NC} $1"
+        printf "%b\n" "${RED}✗${NC} $1"
     fi
 }
 
 if [ ! -d "$EXERCISE_DIR" ]; then
-    echo -e "${RED}Error: Exercise directory not found.${NC}"
+    printf "%b\n" "${RED}Error: Exercise directory not found.${NC}"
     exit 1
 fi
 
@@ -40,21 +40,21 @@ if git remote | grep -q "origin"; then
     check "Remote 'origin' configured" "0"
 else
     check "Remote 'origin' configured" "1"
-    echo "  ${YELLOW}Hint: git remote add origin ../remote.git${NC}"
+    printf "%b\n" "  ${YELLOW}Hint: git remote add origin ../remote.git${NC}"
 fi
 
 if git ls-remote origin main &>/dev/null; then
     check "Main branch pushed to remote" "0"
 else
     check "Main branch pushed to remote" "1"
-    echo "  ${YELLOW}Hint: git push -u origin main${NC}"
+    printf "%b\n" "  ${YELLOW}Hint: git push -u origin main${NC}"
 fi
 
 if git branch -vv | grep "main" | grep -q "origin/main"; then
     check "Main branch tracks origin/main" "0"
 else
     check "Main branch tracks origin/main" "1"
-    echo "  ${YELLOW}Use -u flag when pushing: git push -u origin main${NC}"
+    printf "%b\n" "  ${YELLOW}Use -u flag when pushing: git push -u origin main${NC}"
 fi
 
 if git show-ref --verify --quiet refs/heads/feature/api-integration; then
@@ -62,7 +62,7 @@ if git show-ref --verify --quiet refs/heads/feature/api-integration; then
     FEATURE_EXISTS=1
 else
     check "Feature branch exists locally" "1"
-    echo "  ${YELLOW}Create: git switch -c feature/api-integration${NC}"
+    printf "%b\n" "  ${YELLOW}Create: git switch -c feature/api-integration${NC}"
     FEATURE_EXISTS=0
 fi
 
@@ -71,14 +71,14 @@ if [ "$FEATURE_EXISTS" -eq 1 ]; then
         check "Feature branch pushed to remote" "0"
     else
         check "Feature branch pushed to remote" "1"
-        echo "  ${YELLOW}Push with: git push -u origin feature/api-integration${NC}"
+        printf "%b\n" "  ${YELLOW}Push with: git push -u origin feature/api-integration${NC}"
     fi
 
     if git branch -vv | grep "feature/api-integration" | grep -q "origin/feature/api-integration"; then
         check "Feature branch tracks remote" "0"
     else
         check "Feature branch tracks remote" "1"
-        echo "  ${YELLOW}Use -u flag when pushing${NC}"
+        printf "%b\n" "  ${YELLOW}Use -u flag when pushing${NC}"
     fi
 else
     check "Feature branch pushed to remote" "1"
@@ -88,7 +88,7 @@ fi
 echo ""
 echo "========================================="
 if [ "$CHECKS_PASSED" -eq "$CHECKS_TOTAL" ]; then
-    echo -e "${GREEN}All checks passed! ($CHECKS_PASSED/$CHECKS_TOTAL)${NC}"
+    printf "%b\n" "${GREEN}All checks passed! ($CHECKS_PASSED/$CHECKS_TOTAL)${NC}"
     echo "========================================="
     echo ""
     echo "Excellent! You've mastered:"
@@ -101,7 +101,7 @@ if [ "$CHECKS_PASSED" -eq "$CHECKS_TOTAL" ]; then
     echo ""
     exit 0
 else
-    echo -e "${RED}Some checks failed. ($CHECKS_PASSED/$CHECKS_TOTAL passed)${NC}"
+    printf "%b\n" "${RED}Some checks failed. ($CHECKS_PASSED/$CHECKS_TOTAL passed)${NC}"
     echo "========================================="
     exit 1
 fi

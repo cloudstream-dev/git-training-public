@@ -13,15 +13,15 @@ CHECKS_TOTAL=0
 check() {
     CHECKS_TOTAL=$((CHECKS_TOTAL + 1))
     if [ "$2" = "0" ]; then
-        echo -e "${GREEN}✓${NC} $1"
+        printf "%b\n" "${GREEN}✓${NC} $1"
         CHECKS_PASSED=$((CHECKS_PASSED + 1))
     else
-        echo -e "${RED}✗${NC} $1"
+        printf "%b\n" "${RED}✗${NC} $1"
     fi
 }
 
 if [ ! -d "$EXERCISE_DIR" ]; then
-    echo -e "${RED}Error: Exercise directory not found.${NC}"
+    printf "%b\n" "${RED}Error: Exercise directory not found.${NC}"
     exit 1
 fi
 
@@ -41,7 +41,7 @@ if git show-ref --verify --quiet refs/heads/feature/user-profile; then
     FEATURE_EXISTS=1
 else
     check "Feature branch exists" "1"
-    echo "  ${YELLOW}Feature branch missing${NC}"
+    printf "%b\n" "  ${YELLOW}Feature branch missing${NC}"
     FEATURE_EXISTS=0
 fi
 
@@ -54,7 +54,7 @@ if [ "$FEATURE_EXISTS" -eq 1 ]; then
         check "Rebase was performed (feature based on latest main)" "0"
     else
         check "Rebase was performed (feature based on latest main)" "1"
-        echo "  ${YELLOW}Run 'git rebase main' while on feature branch${NC}"
+        printf "%b\n" "  ${YELLOW}Run 'git rebase main' while on feature branch${NC}"
     fi
 else
     check "Rebase was performed (feature based on latest main)" "1"
@@ -63,7 +63,7 @@ fi
 # Check no merge commits exist
 if git log --oneline feature/user-profile | grep -qi "merge"; then
     check "No merge commits exist" "1"
-    echo "  ${YELLOW}Rebase should not create merge commits${NC}"
+    printf "%b\n" "  ${YELLOW}Rebase should not create merge commits${NC}"
 else
     check "No merge commits exist" "0"
 fi
@@ -76,7 +76,7 @@ if [ "$FEATURE_EXISTS" -eq 1 ]; then
         check "History is linear" "0"
     else
         check "History is linear" "1"
-        echo "  ${YELLOW}After rebase, feature commits should be on top${NC}"
+        printf "%b\n" "  ${YELLOW}After rebase, feature commits should be on top${NC}"
     fi
 else
     check "History is linear" "1"
@@ -85,7 +85,7 @@ fi
 echo ""
 echo "========================================="
 if [ "$CHECKS_PASSED" -eq "$CHECKS_TOTAL" ]; then
-    echo -e "${GREEN}All checks passed! ($CHECKS_PASSED/$CHECKS_TOTAL)${NC}"
+    printf "%b\n" "${GREEN}All checks passed! ($CHECKS_PASSED/$CHECKS_TOTAL)${NC}"
     echo "========================================="
     echo ""
     echo "Outstanding! You've mastered:"
@@ -102,7 +102,7 @@ if [ "$CHECKS_PASSED" -eq "$CHECKS_TOTAL" ]; then
     echo ""
     exit 0
 else
-    echo -e "${RED}Some checks failed. ($CHECKS_PASSED/$CHECKS_TOTAL passed)${NC}"
+    printf "%b\n" "${RED}Some checks failed. ($CHECKS_PASSED/$CHECKS_TOTAL passed)${NC}"
     echo "========================================="
     exit 1
 fi

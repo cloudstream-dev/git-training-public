@@ -210,6 +210,81 @@ fixed it        # Doesn't follow format
 - Quality maintained despite time pressure
 - Efficient workflow demonstrated
 
+## Grading Workflow
+
+### For Reviewers
+
+CloudStream reviewers can evaluate submissions using automated or manual grading workflows.
+
+#### Automated Grading (Recommended)
+
+Use the automated grading script for consistent, fast evaluation:
+
+```bash
+# Clone the git-training repository (not the candidate's fork)
+git clone https://github.com/cloudstream-dev/git-training.git
+cd git-training
+
+# Grade a candidate's submission
+./tools/grade-submission.sh https://github.com/candidate/git-training
+
+# Or grade a local clone
+./tools/grade-submission.sh /path/to/candidate/git-training
+```
+
+The script will:
+- ✅ Run all required exercise verifications
+- ✅ Check commit message quality
+- ✅ Verify branch naming conventions
+- ✅ Calculate rubric-based score (0-100)
+- ✅ Generate detailed report in `reports/`
+
+Example output:
+```
+============================================
+GRADING REPORT: candidate-name
+============================================
+
+Tier 1 Exercises:
+  ✅ 01-first-repo: PASS (all checks passed)
+  ✅ 02-staging-area: PASS (all checks passed)
+  ❌ 03-basic-branching: FAIL (branch naming incorrect)
+  ...
+
+Correctness Score: 32/40
+Commit Quality Score: 21/25
+Branch Hygiene Score: 16/20
+Time Management Score: 15/15
+
+TOTAL SCORE: 84/100 (PASS - threshold 70)
+============================================
+```
+
+**Batch grading multiple candidates:**
+```bash
+# Create a file with submission URLs (one per line)
+echo "https://github.com/candidate1/git-training" > submissions.txt
+echo "https://github.com/candidate2/git-training" >> submissions.txt
+
+# Run batch grading
+./tools/batch-grade.sh submissions.txt
+```
+
+#### Manual Grading
+
+For manual evaluation without automated scripts:
+
+1. Clone candidate's repository
+2. Run `./verify.sh` for each required exercise
+3. Check commit history: `git log --oneline --all`
+4. Check branch names: `git branch -a`
+5. Score using rubric weights (Correctness 40%, Commit Quality 25%, Branch Hygiene 20%, Time 15%)
+6. Document feedback
+
+**Note:** All scripts are tested on macOS, Linux, and Windows (Git Bash).
+
+For detailed grading instructions, see [GETTING_STARTED.md - For Reviewers](GETTING_STARTED.md#for-reviewers-grading-submissions).
+
 ## What Happens Next
 
 ### Review Timeline

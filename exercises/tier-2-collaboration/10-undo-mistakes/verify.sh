@@ -13,15 +13,15 @@ CHECKS_TOTAL=0
 check() {
     CHECKS_TOTAL=$((CHECKS_TOTAL + 1))
     if [ "$2" = "0" ]; then
-        echo -e "${GREEN}✓${NC} $1"
+        printf "%b\n" "${GREEN}✓${NC} $1"
         CHECKS_PASSED=$((CHECKS_PASSED + 1))
     else
-        echo -e "${RED}✗${NC} $1"
+        printf "%b\n" "${RED}✗${NC} $1"
     fi
 }
 
 if [ ! -d "$EXERCISE_DIR" ]; then
-    echo -e "${RED}Error: Exercise directory not found.${NC}"
+    printf "%b\n" "${RED}Error: Exercise directory not found.${NC}"
     exit 1
 fi
 
@@ -42,11 +42,11 @@ if git log --all --oneline | grep -q "authentication"; then
         check "Commit message was corrected" "0"
     else
         check "Commit message was corrected" "1"
-        echo "  ${YELLOW}Use 'git commit --amend' to fix the typo${NC}"
+        printf "%b\n" "  ${YELLOW}Use 'git commit --amend' to fix the typo${NC}"
     fi
 else
     check "Commit message was corrected" "1"
-    echo "  ${YELLOW}Fix 'autentication' to 'authentication'${NC}"
+    printf "%b\n" "  ${YELLOW}Fix 'autentication' to 'authentication'${NC}"
 fi
 
 # Check that reset operations were performed (this is implicit - we check end state)
@@ -55,7 +55,7 @@ if ! git diff --cached --name-only | grep -q "staged-file.txt"; then
     check "Reset operations performed correctly" "0"
 else
     check "Reset operations performed correctly" "1"
-    echo "  ${YELLOW}Unstage files with 'git reset HEAD <file>'${NC}"
+    printf "%b\n" "  ${YELLOW}Unstage files with 'git reset HEAD <file>'${NC}"
 fi
 
 # Check for revert commit
@@ -63,7 +63,7 @@ if git log --all --oneline | grep -qi "revert"; then
     check "Revert commit exists" "0"
 else
     check "Revert commit exists" "1"
-    echo "  ${YELLOW}Use 'git revert <commit>' to undo temp-feature commit${NC}"
+    printf "%b\n" "  ${YELLOW}Use 'git revert <commit>' to undo temp-feature commit${NC}"
 fi
 
 # Check working directory is clean
@@ -71,13 +71,13 @@ if [ -z "$(git status --porcelain)" ]; then
     check "Working directory is clean" "0"
 else
     check "Working directory is clean" "1"
-    echo "  ${YELLOW}Commit or discard all changes${NC}"
+    printf "%b\n" "  ${YELLOW}Commit or discard all changes${NC}"
 fi
 
 echo ""
 echo "========================================="
 if [ "$CHECKS_PASSED" -eq "$CHECKS_TOTAL" ]; then
-    echo -e "${GREEN}All checks passed! ($CHECKS_PASSED/$CHECKS_TOTAL)${NC}"
+    printf "%b\n" "${GREEN}All checks passed! ($CHECKS_PASSED/$CHECKS_TOTAL)${NC}"
     echo "========================================="
     echo ""
     echo "Excellent! You've mastered:"
@@ -90,7 +90,7 @@ if [ "$CHECKS_PASSED" -eq "$CHECKS_TOTAL" ]; then
     echo ""
     exit 0
 else
-    echo -e "${RED}Some checks failed. ($CHECKS_PASSED/$CHECKS_TOTAL passed)${NC}"
+    printf "%b\n" "${RED}Some checks failed. ($CHECKS_PASSED/$CHECKS_TOTAL passed)${NC}"
     echo "========================================="
     exit 1
 fi

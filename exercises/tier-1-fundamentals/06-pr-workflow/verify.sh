@@ -13,15 +13,15 @@ CHECKS_TOTAL=0
 check() {
     CHECKS_TOTAL=$((CHECKS_TOTAL + 1))
     if [ "$2" = "0" ]; then
-        echo -e "${GREEN}✓${NC} $1"
+        printf "%b\n" "${GREEN}✓${NC} $1"
         CHECKS_PASSED=$((CHECKS_PASSED + 1))
     else
-        echo -e "${RED}✗${NC} $1"
+        printf "%b\n" "${RED}✗${NC} $1"
     fi
 }
 
 if [ ! -d "$EXERCISE_DIR" ]; then
-    echo -e "${RED}Error: Exercise directory not found.${NC}"
+    printf "%b\n" "${RED}Error: Exercise directory not found.${NC}"
     exit 1
 fi
 
@@ -59,7 +59,7 @@ if [ "$FEATURE_EXISTS" -eq 1 ]; then
         check "Feature branch pushed to remote" "0"
     else
         check "Feature branch pushed to remote" "1"
-        echo "  ${YELLOW}Push with: git push -u origin feature/user-dashboard${NC}"
+        printf "%b\n" "  ${YELLOW}Push with: git push -u origin feature/user-dashboard${NC}"
     fi
 else
     check "Feature branch pushed to remote" "1"
@@ -70,7 +70,7 @@ if [ "$FEATURE_EXISTS" -eq 1 ]; then
         check "Branch tracks remote" "0"
     else
         check "Branch tracks remote" "1"
-        echo "  ${YELLOW}Use -u flag when pushing${NC}"
+        printf "%b\n" "  ${YELLOW}Use -u flag when pushing${NC}"
     fi
 else
     check "Branch tracks remote" "1"
@@ -81,7 +81,7 @@ if [ -f "PR-DESCRIPTION.md" ]; then
     PR_EXISTS=1
 else
     check "PR description file exists" "1"
-    echo "  ${YELLOW}Create: PR-DESCRIPTION.md with PR details${NC}"
+    printf "%b\n" "  ${YELLOW}Create: PR-DESCRIPTION.md with PR details${NC}"
     PR_EXISTS=0
 fi
 
@@ -104,7 +104,7 @@ if [ "$PR_EXISTS" -eq 1 ]; then
         check "PR description has required sections" "0"
     else
         check "PR description has required sections" "1"
-        echo "  ${YELLOW}Include: Summary, Changes, Testing sections${NC}"
+        printf "%b\n" "  ${YELLOW}Include: Summary, Changes, Testing sections${NC}"
     fi
 else
     check "PR description has required sections" "1"
@@ -127,7 +127,7 @@ if [ "$FEATURE_EXISTS" -eq 1 ]; then
             check "Commits follow conventions" "0"
         else
             check "Commits follow conventions" "1"
-            echo "  ${YELLOW}All commits should follow: type(scope): description${NC}"
+            printf "%b\n" "  ${YELLOW}All commits should follow: type(scope): description${NC}"
         fi
     else
         check "Commits follow conventions" "1"
@@ -139,7 +139,7 @@ fi
 echo ""
 echo "========================================="
 if [ "$CHECKS_PASSED" -eq "$CHECKS_TOTAL" ]; then
-    echo -e "${GREEN}All checks passed! ($CHECKS_PASSED/$CHECKS_TOTAL)${NC}"
+    printf "%b\n" "${GREEN}All checks passed! ($CHECKS_PASSED/$CHECKS_TOTAL)${NC}"
     echo "========================================="
     echo ""
     echo "Outstanding work! You've mastered:"
@@ -157,7 +157,7 @@ if [ "$CHECKS_PASSED" -eq "$CHECKS_TOTAL" ]; then
     echo ""
     exit 0
 else
-    echo -e "${RED}Some checks failed. ($CHECKS_PASSED/$CHECKS_TOTAL passed)${NC}"
+    printf "%b\n" "${RED}Some checks failed. ($CHECKS_PASSED/$CHECKS_TOTAL passed)${NC}"
     echo "========================================="
     exit 1
 fi

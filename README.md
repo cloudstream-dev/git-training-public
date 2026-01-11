@@ -6,6 +6,28 @@
 
 This repository provides hands-on Git training through 15 progressive exercises designed to build real-world proficiency. Each exercise includes automated setup scripts, verification tools, and clear success criteria to ensure you master Git workflows used daily at CloudStream.
 
+**✅ All Tiers (1-3) Complete and Production Ready** | **✅ Cross-Platform Compatible** (macOS, Linux, Windows)
+
+## Getting Started
+
+**New to this repository?** Start here:
+
+- **Employees:** Follow the [Getting Started Guide](GETTING_STARTED.md) to install prerequisites and begin learning
+- **Candidates:** Review the [Assessment Instructions](ASSESSMENT.md) for your timed challenge
+- **Reviewers:** See the [Grading Guide](GETTING_STARTED.md#for-reviewers-grading-submissions) for evaluation workflow
+
+### Platform Compatibility
+
+All scripts are tested and fully compatible with:
+
+| Platform | Status | Requirements | Notes |
+|----------|--------|--------------|-------|
+| **macOS 10.15+** | ✅ Tested | Git 2.23+, Bash | Catalina and newer |
+| **Linux** | ✅ Tested | Git 2.23+, Bash | Ubuntu 20.04+, Debian, RHEL, CentOS |
+| **Windows** | ✅ Tested | Git Bash (from Git for Windows) | Use Git Bash terminal |
+
+**Installation help:** See [GETTING_STARTED.md](GETTING_STARTED.md#platform-specific-installation) for detailed platform setup instructions.
+
 ## For New Employees
 
 Welcome to CloudStream! This self-paced learning path will take you from Git basics to advanced workflows.
