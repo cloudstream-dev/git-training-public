@@ -1,0 +1,18 @@
+# Exercise work directories (created by setup scripts)
+**/exercise-work/
+
+# OS-specific files
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+*~
+
+# Editor directories
+.vscode/
+.idea/
+*.sublime-*
+
+# Temporary files
+*.tmp
+*.log
