@@ -66,8 +66,9 @@ while [ $# -gt 0 ]; do
     esac
 done
 
-# Extract candidate name
+# Extract candidate name and sanitize for security (prevent path traversal)
 CANDIDATE_NAME=$(extract_candidate_name "$SUBMISSION_INPUT")
+CANDIDATE_NAME=$(printf '%s\n' "$CANDIDATE_NAME" | tr -cd '[:alnum:]._-')
 GRADING_DATE=$(date +"%Y-%m-%d")
 
 # Determine if we need to clone or use existing directory

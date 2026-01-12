@@ -142,6 +142,60 @@ Once verification passes, proceed to the next exercise in sequence.
 4. **Ask your mentor** - CloudStream employees have access to mentorship
 5. **Experiment safely** - The exercise-work directory is disposable; you can always re-run `./setup.sh`
 
+### Troubleshooting Common Issues
+
+#### "setup.sh: Permission denied"
+Make the script executable:
+```bash
+chmod +x setup.sh
+./setup.sh
+```
+
+#### "verify.sh fails immediately"
+Ensure you ran setup.sh first:
+```bash
+./setup.sh   # Creates exercise-work directory
+./verify.sh  # Now this should work
+```
+
+#### "Command not found: git"
+Git is not installed or not in your PATH:
+- **Windows:** Restart Git Bash after installation
+- **macOS/Linux:** Run the installation commands in Platform-Specific Installation section above
+
+#### "Exercise work directory not found"
+You may be in the wrong directory. Each exercise should be run from its own folder:
+```bash
+cd exercises/tier-1-fundamentals/01-first-repo
+./setup.sh
+```
+
+#### "Colors not displaying correctly"
+Your terminal may not support ANSI colors. This doesn't affect functionality - only visual output. You can enable plain text mode:
+```bash
+export GIT_TRAINING_PLAIN_MODE=1
+./verify.sh
+```
+
+#### "Git version is too old"
+Some exercises require Git 2.23+. Check your version:
+```bash
+git --version
+```
+If older than 2.23, update Git using instructions in Platform-Specific Installation above.
+
+#### "Verification fails but I think I'm right"
+Read the error messages carefully - they explain what's expected. Common issues:
+- **Commit message format:** Must be `type(scope): description` (e.g., `feat(auth): add login page`)
+- **Branch naming:** Must use `feature/`, `bugfix/`, or `hotfix/` prefix
+- **Uncommitted changes:** Run `git status` to check; commit or discard before verifying
+
+#### "I broke everything, how do I start over?"
+Simply re-run the setup script - it cleans up and recreates the exercise environment:
+```bash
+./setup.sh  # This resets to initial state
+```
+
 ### Completion Criteria
 
 You've successfully completed the training when:

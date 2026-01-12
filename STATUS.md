@@ -74,6 +74,15 @@ All 4 exercises with README, setup.sh, and verify.sh (NO hints):
 **Estimated Time:** 2-3 hours
 **Difficulty:** ⭐⭐⭐⭐⭐ Advanced/Professional
 
+### Bonus Exercises (Optional) - ✅ COMPLETE
+
+Additional exercises for advanced learners who want extra practice:
+
+16. ✅ [16-git-bisect](exercises/tier-3-advanced/16-git-bisect/) - Binary search debugging
+17. ✅ [17-git-blame](exercises/tier-3-advanced/17-git-blame/) - Code attribution and history
+
+**Note:** Bonus exercises are optional and not included in the core 15-exercise curriculum. They are available for learners who want additional challenges after completing Tier 3.
+
 ### Reviewer Infrastructure (4 files) - ✅ COMPLETE
 
 - ✅ [reviewer-guide/README.md](reviewer-guide/README.md) - Guide overview

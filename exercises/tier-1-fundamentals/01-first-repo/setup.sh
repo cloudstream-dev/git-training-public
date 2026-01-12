@@ -4,22 +4,31 @@ set -euo pipefail
 # Exercise 01: Your First Git Repository
 # This script creates a clean directory for the exercise
 
+# Source the common library
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+# shellcheck source=../../../lib/common.sh
+source "$SCRIPT_DIR/../../../lib/common.sh"
+
 EXERCISE_DIR="exercise-work"
 
-# Colors for output
-GREEN='\033[0;32m'
-BLUE='\033[0;34m'
-YELLOW='\033[1;33m'
-NC='\033[0m' # No Color
+# Cleanup function for trap handler
+cleanup() {
+    # No temp resources to clean in this basic setup
+    :
+}
 
-printf "%b\n" "${BLUE}========================================${NC}"
-printf "%b\n" "${BLUE}Exercise 01: Your First Git Repository${NC}"
-printf "%b\n" "${BLUE}========================================${NC}"
-echo ""
+# Setup cleanup trap
+setup_cleanup_trap cleanup
+
+print_section_header "Exercise 01: Your First Git Repository"
 
 # Clean previous attempts
 if [ -d "$EXERCISE_DIR" ]; then
-    printf "%b\n" "${YELLOW}Cleaning previous exercise attempt...${NC}"
+    warn "Cleaning previous exercise attempt..."
+
+    # Validate safe deletion before proceeding
+    validate_safe_delete "$EXERCISE_DIR"
+
     rm -rf "$EXERCISE_DIR"
     echo "Previous exercise directory removed."
     echo ""
@@ -28,14 +37,12 @@ fi
 # Create fresh directory
 echo "Creating exercise directory..."
 mkdir -p "$EXERCISE_DIR"
-echo "Directory created: $EXERCISE_DIR/"
+info "Directory created: $EXERCISE_DIR/"
 echo ""
 
 # Success message
-printf "%b\n" "${GREEN}========================================${NC}"
-printf "%b\n" "${GREEN}Setup complete!${NC}"
-printf "%b\n" "${GREEN}========================================${NC}"
-echo ""
+print_success_summary 1 1
+
 echo "Next steps:"
 echo "1. cd $EXERCISE_DIR"
 echo "2. Follow the instructions in README.md"

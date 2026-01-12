@@ -1,35 +1,20 @@
 #!/usr/bin/env bash
 set -uo pipefail
 
+# Exercise 03: Basic Branching
+# Verification script
+
+# Source the common library
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+# shellcheck source=../../../lib/common.sh
+source "$SCRIPT_DIR/../../../lib/common.sh"
+
 EXERCISE_DIR="exercise-work"
-GREEN='\033[0;32m'
-RED='\033[0;31m'
-YELLOW='\033[1;33m'
-NC='\033[0m'
 
-CHECKS_PASSED=0
-CHECKS_TOTAL=0
+# Verify exercise directory exists
+validate_exercise_dir "$EXERCISE_DIR" "setup.sh"
 
-check() {
-    local description="$1"
-    local result="$2"
-    CHECKS_TOTAL=$((CHECKS_TOTAL + 1))
-
-    if [ "$result" = "0" ]; then
-        printf "%b\n" "${GREEN}✓${NC} $description"
-        CHECKS_PASSED=$((CHECKS_PASSED + 1))
-    else
-        printf "%b\n" "${RED}✗${NC} $description"
-    fi
-}
-
-if [ ! -d "$EXERCISE_DIR" ]; then
-    printf "%b\n" "${RED}Error: Exercise directory not found.${NC}"
-    echo "Run './setup.sh' first."
-    exit 1
-fi
-
-cd "$EXERCISE_DIR"
+cd "$EXERCISE_DIR" || error_exit "Failed to enter exercise directory"
 
 echo "Verifying Exercise 03: Basic Branching"
 echo ""

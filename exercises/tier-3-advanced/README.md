@@ -282,9 +282,47 @@ Keep track of your progress:
 
 ---
 
-**🎉 Complete all 4 exercises to achieve Git mastery! 🎉**
+**Complete all 4 core exercises to achieve Git mastery!**
 
 You'll have skills that put you in the top 1% of Git users.
+
+---
+
+## Bonus Exercises (Optional)
+
+For learners who want additional challenges after completing the core Tier 3 exercises:
+
+### [16 - Git Bisect](16-git-bisect/)
+**Time:** ~30 min | **Difficulty:** ⭐⭐⭐⭐
+
+Use binary search to find which commit introduced a bug.
+
+**Key concepts:**
+- `git bisect` workflow
+- Binary search algorithm for debugging
+- Identifying regression commits
+- Automated bisect with test scripts
+
+**You'll learn:** How to efficiently track down bugs across hundreds of commits
+
+---
+
+### [17 - Git Blame](17-git-blame/)
+**Time:** ~20 min | **Difficulty:** ⭐⭐⭐
+
+Trace code history and attribution line by line.
+
+**Key concepts:**
+- `git blame` for line-by-line history
+- Understanding code ownership
+- Tracing changes through history
+- Using blame to understand decisions
+
+**You'll learn:** How to investigate why code exists and who to ask about it
+
+---
+
+**Note:** Bonus exercises are optional and not included in the core curriculum. They are available for learners who want extra practice with advanced Git debugging and investigation techniques.
 
 ## [Return to Exercises Overview →](../README.md)
 

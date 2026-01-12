@@ -115,22 +115,22 @@ while IFS= read -r submission; do
     printf "%b\n" "${BLUE}Processing $CURRENT/$TOTAL_SUBMISSIONS: $submission${NC}"
     printf "%b\n" "${BLUE}----------------------------------------${NC}"
 
-    # Run grading script
-    if bash "$SCRIPT_DIR/grade-submission.sh" "$submission" -t "$PASS_THRESHOLD"; then
+    # Run grading script and capture exit code properly
+    GRADE_EXIT=0
+    bash "$SCRIPT_DIR/grade-submission.sh" "$submission" -t "$PASS_THRESHOLD" || GRADE_EXIT=$?
+
+    if [ "$GRADE_EXIT" -eq 0 ]; then
         PASSED=$((PASSED + 1))
         SUMMARY+="✅ PASS: $submission\n"
         printf "%b\n" "${GREEN}✅ PASSED${NC}"
+    elif [ "$GRADE_EXIT" -eq 1 ]; then
+        FAILED=$((FAILED + 1))
+        SUMMARY+="❌ FAIL: $submission\n"
+        printf "%b\n" "${RED}❌ FAILED${NC}"
     else
-        # Check if it was a grading error or just a fail
-        if [ $? -eq 1 ]; then
-            FAILED=$((FAILED + 1))
-            SUMMARY+="❌ FAIL: $submission\n"
-            printf "%b\n" "${RED}❌ FAILED${NC}"
-        else
-            ERRORS=$((ERRORS + 1))
-            SUMMARY+="⚠️  ERROR: $submission\n"
-            printf "%b\n" "${YELLOW}⚠️  ERROR PROCESSING${NC}"
-        fi
+        ERRORS=$((ERRORS + 1))
+        SUMMARY+="⚠️  ERROR: $submission\n"
+        printf "%b\n" "${YELLOW}⚠️  ERROR PROCESSING${NC}"
     fi
 
     echo ""

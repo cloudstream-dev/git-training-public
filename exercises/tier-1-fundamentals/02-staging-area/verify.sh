@@ -4,40 +4,17 @@ set -uo pipefail
 # Exercise 02: Understanding the Staging Area
 # Verification script
 
+# Source the common library
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+# shellcheck source=../../../lib/common.sh
+source "$SCRIPT_DIR/../../../lib/common.sh"
+
 EXERCISE_DIR="exercise-work"
 
-# Colors
-GREEN='\033[0;32m'
-RED='\033[0;31m'
-YELLOW='\033[1;33m'
-NC='\033[0m'
-
-CHECKS_PASSED=0
-CHECKS_TOTAL=0
-
-check() {
-    local description="$1"
-    local result="$2"
-    CHECKS_TOTAL=$((CHECKS_TOTAL + 1))
-
-    if [ "$result" = "0" ]; then
-        printf "%b\n" "${GREEN}✓${NC} $description"
-        CHECKS_PASSED=$((CHECKS_PASSED + 1))
-        return 0
-    else
-        printf "%b\n" "${RED}✗${NC} $description"
-        return 1
-    fi
-}
-
 # Verify exercise directory exists
-if [ ! -d "$EXERCISE_DIR" ]; then
-    printf "%b\n" "${RED}Error: Exercise directory '$EXERCISE_DIR' not found.${NC}"
-    echo "Run './setup.sh' first to create the exercise environment."
-    exit 1
-fi
+validate_exercise_dir "$EXERCISE_DIR" "setup.sh"
 
-cd "$EXERCISE_DIR"
+cd "$EXERCISE_DIR" || error_exit "Failed to enter exercise directory"
 
 echo "Verifying Exercise 02: Understanding the Staging Area"
 echo ""
