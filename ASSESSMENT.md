@@ -58,14 +58,14 @@ This assessment operates on an honor system. Using prohibited resources:
 Fork this repository to your personal GitHub account:
 
 ```bash
-# On GitHub.com, click "Fork" button on cloudstream-dev/git-training
+# On GitHub.com, click "Fork" button on cloudstream-dev/git-training-public
 ```
 
 ### 2. Clone Your Fork
 
 ```bash
-git clone https://github.com/YOUR-USERNAME/git-training.git
-cd git-training
+git clone https://github.com/YOUR-USERNAME/git-training-public.git
+cd git-training-public
 ```
 
 ### 3. Verify Prerequisites
@@ -136,7 +136,7 @@ git push origin main
 
 1. Go to your fork on GitHub
 2. Click "Pull requests" → "New pull request"
-3. Set base repository to `cloudstream-dev/git-training` and base branch to `main`
+3. Set base repository to `cloudstream-dev/git-training-public` and base branch to `main`
 4. Set head repository to your fork and compare branch to `main`
 5. Click "Create pull request"
 6. Title: `Git Assessment - [Your Name]`
@@ -209,81 +209,6 @@ fixed it        # Doesn't follow format
 - All required exercises completed within time limit
 - Quality maintained despite time pressure
 - Efficient workflow demonstrated
-
-## Grading Workflow
-
-### For Reviewers
-
-CloudStream reviewers can evaluate submissions using automated or manual grading workflows.
-
-#### Automated Grading (Recommended)
-
-Use the automated grading script for consistent, fast evaluation:
-
-```bash
-# Clone the git-training repository (not the candidate's fork)
-git clone https://github.com/cloudstream-dev/git-training.git
-cd git-training
-
-# Grade a candidate's submission
-./tools/grade-submission.sh https://github.com/candidate/git-training
-
-# Or grade a local clone
-./tools/grade-submission.sh /path/to/candidate/git-training
-```
-
-The script will:
-- ✅ Run all required exercise verifications
-- ✅ Check commit message quality
-- ✅ Verify branch naming conventions
-- ✅ Calculate rubric-based score (0-100)
-- ✅ Generate detailed report in `reports/`
-
-Example output:
-```
-============================================
-GRADING REPORT: candidate-name
-============================================
-
-Tier 1 Exercises:
-  ✅ 01-first-repo: PASS (all checks passed)
-  ✅ 02-staging-area: PASS (all checks passed)
-  ❌ 03-basic-branching: FAIL (branch naming incorrect)
-  ...
-
-Correctness Score: 32/40
-Commit Quality Score: 21/25
-Branch Hygiene Score: 16/20
-Time Management Score: 15/15
-
-TOTAL SCORE: 84/100 (PASS - threshold 70)
-============================================
-```
-
-**Batch grading multiple candidates:**
-```bash
-# Create a file with submission URLs (one per line)
-echo "https://github.com/candidate1/git-training" > submissions.txt
-echo "https://github.com/candidate2/git-training" >> submissions.txt
-
-# Run batch grading
-./tools/batch-grade.sh submissions.txt
-```
-
-#### Manual Grading
-
-For manual evaluation without automated scripts:
-
-1. Clone candidate's repository
-2. Run `./verify.sh` for each required exercise
-3. Check commit history: `git log --oneline --all`
-4. Check branch names: `git branch -a`
-5. Score using rubric weights (Correctness 40%, Commit Quality 25%, Branch Hygiene 20%, Time 15%)
-6. Document feedback
-
-**Note:** All scripts are tested on macOS, Linux, and Windows (Git Bash).
-
-For detailed grading instructions, see [GETTING_STARTED.md - For Reviewers](GETTING_STARTED.md#for-reviewers-grading-submissions).
 
 ## What Happens Next
 

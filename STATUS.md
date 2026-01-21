@@ -13,7 +13,7 @@ This repository provides comprehensive Git training for CloudStream Software, se
 
 ### ✅ ALL TIERS COMPLETE (100%)
 
-**Total Files:** 95+ files
+**Total Files:** 60+ files
 **All Components:** Production Ready
 **Cross-Platform:** Tested on macOS, Linux, Windows
 
@@ -73,47 +73,6 @@ All 4 exercises with README, setup.sh, and verify.sh (NO hints):
 
 **Estimated Time:** 2-3 hours
 **Difficulty:** ⭐⭐⭐⭐⭐ Advanced/Professional
-
-### Bonus Exercises (Optional) - ✅ COMPLETE
-
-Additional exercises for advanced learners who want extra practice:
-
-16. ✅ [16-git-bisect](exercises/tier-3-advanced/16-git-bisect/) - Binary search debugging
-17. ✅ [17-git-blame](exercises/tier-3-advanced/17-git-blame/) - Code attribution and history
-
-**Note:** Bonus exercises are optional and not included in the core 15-exercise curriculum. They are available for learners who want additional challenges after completing Tier 3.
-
-### Reviewer Infrastructure (4 files) - ✅ COMPLETE
-
-- ✅ [reviewer-guide/README.md](reviewer-guide/README.md) - Guide overview
-- ✅ [reviewer-guide/rubric.md](reviewer-guide/rubric.md) - Scoring criteria
-- ✅ [reviewer-guide/how-to-verify.md](reviewer-guide/how-to-verify.md) - Manual verification process
-- ✅ [reviewer-guide/common-issues.md](reviewer-guide/common-issues.md) - Pattern recognition
-
-### Automated Grading Tools (3 files) - ✅ COMPLETE
-
-- ✅ [tools/lib/grading-functions.sh](tools/lib/grading-functions.sh) - Shared grading utilities
-- ✅ [tools/grade-submission.sh](tools/grade-submission.sh) - Automated grading script (main)
-- ✅ [tools/batch-grade.sh](tools/batch-grade.sh) - Batch processing for multiple candidates
-
-**Features:**
-- Automated exercise verification
-- Commit quality analysis
-- Branch hygiene checking
-- Rubric-based scoring (0-100)
-- Detailed reports with feedback
-- Batch processing support
-
-**Usage:**
-```bash
-./tools/grade-submission.sh https://github.com/candidate/git-training
-./tools/batch-grade.sh submissions.txt
-```
-
-### Solutions (2 files) - ✅ COMPLETE
-
-- ✅ [solutions/README.md](solutions/README.md) - Access control notice
-- ✅ [solutions/reference-implementations.md](solutions/reference-implementations.md) - All 15 exercise solutions
 
 ---
 
@@ -175,10 +134,10 @@ All scripts tested and working on:
 
 ## Repository Statistics
 
-- **Total Files:** 95+
+- **Total Files:** 60+
 - **Completion:** 100%
 - **Exercises:** 15 (all tiers)
-- **Lines of Code:** ~20,000+ (documentation + scripts)
+- **Lines of Code:** ~15,000+ (documentation + scripts)
 - **Test Coverage:** All exercises verified
 - **Platform Support:** macOS, Linux, Windows
 
@@ -190,8 +149,8 @@ All scripts tested and working on:
 
 ```bash
 # Clone repository
-git clone https://github.com/cloudstream-dev/git-training.git
-cd git-training
+git clone https://github.com/cloudstream-dev/git-training-public.git
+cd git-training-public
 
 # Read getting started guide
 open GETTING_STARTED.md
@@ -207,8 +166,8 @@ cd exercises/tier-1-fundamentals/01-first-repo
 
 ```bash
 # Fork and clone
-git clone https://github.com/YOUR-USERNAME/git-training.git
-cd git-training
+git clone https://github.com/YOUR-USERNAME/git-training-public.git
+cd git-training-public
 
 # Read assessment instructions
 open ASSESSMENT.md
@@ -216,24 +175,6 @@ open ASSESSMENT.md
 # Complete required exercises
 # Submit your fork URL when done
 ```
-
-### For Reviewers
-
-**Automated Grading (Recommended):**
-```bash
-# Clone the git-training repo (not candidate's fork)
-git clone https://github.com/cloudstream-dev/git-training.git
-cd git-training
-
-# Grade a submission
-./tools/grade-submission.sh https://github.com/candidate/git-training
-
-# Batch grade multiple submissions
-./tools/batch-grade.sh submissions.txt
-```
-
-**Manual Grading:**
-See [GETTING_STARTED.md - For Reviewers](GETTING_STARTED.md#for-reviewers-grading-submissions)
 
 ---
 
@@ -245,18 +186,13 @@ See [GETTING_STARTED.md - For Reviewers](GETTING_STARTED.md#for-reviewers-gradin
 - [x] Created `.gitattributes` for line ending enforcement
 - [x] Fixed commit message validation regex
 
-### Priority 2: Automated Grading - ✅ COMPLETE
-- [x] Created `tools/lib/grading-functions.sh`
-- [x] Created `tools/grade-submission.sh`
-- [x] Created `tools/batch-grade.sh`
-
-### Priority 3: Documentation - ✅ COMPLETE
+### Priority 2: Documentation - ✅ COMPLETE
 - [x] Created `GETTING_STARTED.md`
 - [x] Updated `README.md` with Getting Started section
 - [x] Updated `README.md` with platform compatibility table
-- [x] Updated `ASSESSMENT.md` with grading workflow
+- [x] Updated `ASSESSMENT.md` with assessment instructions
 
-### Priority 4: Final Polish - ✅ COMPLETE
+### Priority 3: Final Polish - ✅ COMPLETE
 - [x] Updated `STATUS.md` (this file)
 - [x] Marked repository as 100% complete
 
@@ -268,8 +204,7 @@ See [GETTING_STARTED.md - For Reviewers](GETTING_STARTED.md#for-reviewers-gradin
 
 - **Content Quality:** 90%+ (Exceptional exercise design, professional documentation)
 - **Cross-Platform:** 100% (Works flawlessly on macOS, Linux, Windows)
-- **Documentation:** 100% (Clear getting started guide, comprehensive grading workflow)
-- **Automation:** 100% (Reduces grading time from 25min to 3min per candidate)
+- **Documentation:** 100% (Clear getting started guide, comprehensive instructions)
 - **Maintainability:** 100% (Clean code, consistent patterns, well-documented)
 
 ---
@@ -290,7 +225,7 @@ Repository is 100% production ready. Optional future enhancements:
 
 ## Support & Feedback
 
-- **Issues:** https://github.com/cloudstream-dev/git-training/issues
+- **Issues:** https://github.com/cloudstream-dev/git-training-public/issues
 - **Questions:** Contact training coordinator
 - **Suggestions:** Submit pull request or open issue
 

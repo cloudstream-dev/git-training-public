@@ -14,7 +14,6 @@ This repository provides hands-on Git training through 15 progressive exercises 
 
 - **Employees:** Follow the [Getting Started Guide](GETTING_STARTED.md) to install prerequisites and begin learning
 - **Candidates:** Review the [Assessment Instructions](ASSESSMENT.md) for your timed challenge
-- **Reviewers:** See the [Grading Guide](GETTING_STARTED.md#for-reviewers-grading-submissions) for evaluation workflow
 
 ### Platform Compatibility
 
@@ -69,8 +68,8 @@ bash --version # Confirms bash is available
 
 1. **Clone this repository**
    ```bash
-   git clone https://github.com/cloudstream-dev/git-training.git
-   cd git-training
+   git clone https://github.com/cloudstream-dev/git-training-public.git
+   cd git-training-public
    ```
 
 2. **Start with Tier 1**
@@ -91,13 +90,11 @@ bash --version # Confirms bash is available
 ## Repository Structure
 
 ```
-git-training/
+git-training-public/
 ├── exercises/
 │   ├── tier-1-fundamentals/    # Basic Git operations (~2 hours)
 │   ├── tier-2-collaboration/   # Team workflows (~3 hours)
 │   └── tier-3-advanced/        # Advanced techniques (~2 hours)
-├── reviewer-guide/             # For mentors and hiring reviewers
-├── solutions/                  # Reference implementations
 ├── git-visual-guide.html       # Comprehensive visual reference
 └── ASSESSMENT.md               # Hiring challenge instructions
 ```
@@ -132,7 +129,6 @@ Master advanced techniques for complex scenarios:
 
 - **[Git Visual Guide](git-visual-guide.html)** - Interactive diagrams and comprehensive reference material covering Git's three areas, branch pointers, merge types, conflict resolution, and CloudStream's workflow conventions
 - **[CloudStream Conventions](git-visual-guide.html#workflow)** - Branch naming standards and commit message format
-- **[Reviewer Guide](reviewer-guide/)** - For mentors providing feedback and support
 
 ## CloudStream Git Conventions
 

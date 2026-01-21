@@ -208,9 +208,9 @@ Each Tier 1 and Tier 2 exercise includes a hints.md file with 4 levels of progre
 
 **Important:** Try to solve exercises yourself before checking hints. The struggle is where learning happens!
 
-### Solutions (Access Controlled)
+### Solutions
 
-Reference solutions are available in the [solutions/](../solutions/) directory, but access may be restricted depending on your role.
+Reference solutions are available to CloudStream reviewers and mentors upon request.
 
 ## Time Estimates
 

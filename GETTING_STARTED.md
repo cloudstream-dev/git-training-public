@@ -80,8 +80,8 @@ git config --global user.email "your.email@cloudstream.com"
 #### 1. Clone the Repository
 
 ```bash
-git clone https://github.com/cloudstream-dev/git-training.git
-cd git-training
+git clone https://github.com/cloudstream-dev/git-training-public.git
+cd git-training-public
 ```
 
 #### 2. Start with Tier 1
@@ -207,199 +207,11 @@ You've successfully completed the training when:
 
 ---
 
-## For Reviewers: Grading Submissions
-
-### Prerequisites
-
-- **Git 2.23+** installed
-- **Bash shell** available
-- **Access to candidate repositories** (GitHub URLs or local clones)
-
-### Quick Start: Grading a Submission
-
-#### Option 1: Automated Grading (Recommended)
-
-Use the automated grading script to evaluate a submission:
-
-```bash
-cd git-training
-./tools/grade-submission.sh https://github.com/candidate/git-training-submission
-```
-
-This will:
-1. Clone the repository
-2. Run all required exercise verifications
-3. Check commit message quality
-4. Check branch naming conventions
-5. Calculate a score based on the rubric
-6. Generate a detailed report in `reports/`
-
-Example output:
-```
-============================================
-GRADING REPORT: candidate-name
-Date: 2026-01-11
-============================================
-
-## Tier 1 Exercises (40 points - Correctness)
-
-  ✅ 01-first-repo: PASS (all checks passed)
-  ✅ 02-staging-area: PASS (all checks passed)
-  ❌ 03-basic-branching: FAIL (branch naming incorrect)
-  ...
-
-Correctness Score: 32/40
-
-## Commit Quality (25 points)
-
-Total Commits: 18
-Valid Format: 15
-Invalid Format: 3
-
-Commit Quality Score: 21/25
-
-## Branch Hygiene (20 points)
-
-Total Branches: 5
-Valid Names: 4
-Invalid Names: 1
-
-Branch Hygiene Score: 16/20
-
-## Time Management (15 points)
-
-Score: 15/15
-
-## FINAL RESULTS
-
-Correctness:       32/40
-Commit Quality:    21/25
-Branch Hygiene:    16/20
-Time Management:   15/15
-
-============================================
-TOTAL SCORE: 84/100 (PASS)
-============================================
-```
-
-#### Option 2: Batch Grading Multiple Candidates
-
-Create a text file with one submission per line:
-
-```
-# submissions.txt
-https://github.com/candidate1/git-training-submission
-https://github.com/candidate2/git-training-submission
-/path/to/candidate3/local/repo
-```
-
-Run batch grading:
-
-```bash
-./tools/batch-grade.sh submissions.txt
-```
-
-This processes all submissions and generates individual reports plus a summary.
-
-#### Option 3: Manual Grading
-
-If you prefer to grade manually:
-
-1. **Clone the candidate's repository:**
-   ```bash
-   git clone https://github.com/candidate/git-training-submission
-   cd git-training-submission
-   ```
-
-2. **Run verify.sh for each required exercise:**
-   ```bash
-   cd exercises/tier-1-fundamentals/01-first-repo
-   ./verify.sh
-   ```
-
-3. **Check commit history:**
-   ```bash
-   git log --oneline --all
-   ```
-   Verify messages follow `type(scope): description` format
-
-4. **Check branch names:**
-   ```bash
-   git branch -a
-   ```
-   Verify names follow `feature/`, `bugfix/`, `hotfix/` conventions
-
-5. **Score using the rubric** (see ASSESSMENT.md)
-
-### Grading Rubric Overview
-
-| Category | Points | Criteria |
-|----------|--------|----------|
-| **Correctness** | 40 | Exercise verify.sh scripts pass |
-| **Commit Quality** | 25 | Messages follow conventions, atomic commits |
-| **Branch Hygiene** | 20 | Proper naming, clean history |
-| **Time Management** | 15 | Completed within recommended timeframe |
-| **TOTAL** | 100 | Pass threshold: 70 |
-
-See [ASSESSMENT.md](ASSESSMENT.md) for detailed rubric.
-
-### Grading Script Options
-
-The grading script supports several options:
-
-```bash
-# Custom output file
-./tools/grade-submission.sh <repo> -o custom-report.txt
-
-# Custom pass threshold
-./tools/grade-submission.sh <repo> -t 80
-
-# Show help
-./tools/grade-submission.sh --help
-```
-
-### What to Document in Feedback
-
-When providing feedback to candidates:
-
-1. **Strengths** - What they did well
-2. **Areas for improvement** - Specific issues found
-3. **Score breakdown** - Points per category
-4. **Pass/Fail decision** - With clear reasoning
-5. **Next steps** - What they should work on
-
-### Platform Compatibility
-
-All scripts have been tested and work on:
-
-- ✅ macOS 10.15+ (Catalina and newer)
-- ✅ Linux (Ubuntu 20.04+, Debian, RHEL, CentOS)
-- ✅ Windows (Git Bash from Git for Windows)
-
-### Troubleshooting
-
-**Grading script fails to clone repository:**
-- Verify the GitHub URL is correct
-- Ensure you have network access
-- Check if repository is private (you may need access tokens)
-
-**Verify scripts fail unexpectedly:**
-- Ensure candidate completed exercises in their exercise directories
-- Check that all required files exist
-- Verify Git version is 2.23+
-
-**Colors not displaying correctly:**
-- Older terminals may not support ANSI colors
-- This doesn't affect functionality, only visual output
-
----
-
 ## Additional Resources
 
 - **[Git Visual Guide](git-visual-guide.html)** - Visual explanations of Git concepts
 - **[Exercise Overview](exercises/README.md)** - Complete list of all exercises
-- **[Assessment Guide](ASSESSMENT.md)** - Detailed grading criteria
-- **[Solutions](solutions/README.md)** - Reference implementations (reviewers/employees only)
+- **[Assessment Guide](ASSESSMENT.md)** - Detailed assessment criteria
 
 ---
 
@@ -410,10 +222,8 @@ All scripts have been tested and work on:
 - Review the Git Visual Guide
 - Check exercise hints (Tier 1-2)
 
-### For Reviewers
-- Contact training coordinator for scoring questions
-- Refer to ASSESSMENT.md for rubric clarifications
-- Report issues at: https://github.com/cloudstream-dev/git-training/issues
+### For Issues
+- Report issues at: https://github.com/cloudstream-dev/git-training-public/issues
 
 ---
 
